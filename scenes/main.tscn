@@ -1,0 +1,91 @@
+[gd_scene load_steps=10 format=3 uid="uid://astrashesha001"]
+
+[ext_resource type="Script" path="res://src/Game/MainArenaController.cs" id="1_main"]
+[ext_resource type="Shader" path="res://shaders/divyastra_core.gdshader" id="2_aura"]
+[ext_resource type="Texture2D" path="res://assets/branding/astra-shesha-logo-brahmastra.svg" id="3_logo"]
+
+[sub_resource type="Environment" id="Environment_kalinga"]
+background_mode = 1
+background_color = Color(0.145, 0.086, 0.075, 1)
+tonemap_mode = 3
+glow_enabled = true
+glow_hdr_threshold = 1.0
+glow_intensity = 0.75
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.022
+volumetric_fog_albedo = Color(0.784, 0.353, 0.169, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_arena"]
+size = Vector2(40, 40)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.14, 0.125, 0.13, 1)
+roughness = 0.85
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+radius = 0.45
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_player"]
+diffuse_mode = 3
+specular_mode = 1
+albedo_color = Color(0.843, 0.808, 0.757, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_divyastra"]
+shader = ExtResource("2_aura")
+
+[sub_resource type="SphereMesh" id="SphereMesh_orb"]
+radius = 0.65
+height = 1.3
+
+[node name="MainArena" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_kalinga")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.353, 0.353, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 0, 12, 0)
+light_color = Color(0.957, 0.725, 0.259, 1)
+light_energy = 1.6
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.766, 0.642, 0, -0.642, 0.766, 0, 11, 14)
+
+[node name="ArenaGround" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_arena")
+surface_material_override/0 = SubResource("StandardMaterial3D_ground")
+
+[node name="Player" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 4)
+mesh = SubResource("CapsuleMesh_player")
+surface_material_override/0 = SubResource("StandardMaterial3D_player")
+
+[node name="DivyastraOrb" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, -4)
+mesh = SubResource("SphereMesh_orb")
+surface_material_override/0 = SubResource("ShaderMaterial_divyastra")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatusLabel" type="Label" parent="HUD"]
+offset_left = 20.0
+offset_top = 18.0
+offset_right = 900.0
+offset_bottom = 120.0
+text = "ASTRA-SHESHA"
+
+[node name="LogoRect" type="TextureRect" parent="HUD"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -200.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 122.0
+texture = ExtResource("3_logo")
+expand_mode = 1
+stretch_mode = 5

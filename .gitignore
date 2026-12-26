@@ -1,0 +1,52 @@
+# Godot 4
+.godot/
+.mono/
+*.translation
+*.ctex
+export_presets.cfg
+
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.csproj.user
+
+# Rust / GDExtension build artifacts
+rust/astra_core/target/
+*.so
+*.dylib
+*.dll
+
+# Intermediate / Raw asset caches & local preview sheets
+assets/models/characters/raw/
+assets/models/characters/preview/
+assets/sprites_raw/
+assets/sprites_preview_sheet.png
+assets/renders/*.avi
+assets/renders/cast_lineup.png
+assets/renders/ch5_sundial_finale.png
+assets/renders/prologue_glass_river.png
+assets/renders/shakti_weapons.png
+
+# Local social media export kit (contains duplicate 17 MB video & resized cards)
+linkedin_kit/
+
+# Python / Node / Tool caches
+**/__pycache__/
+*.py[cod]
+node_modules/
+
+# Secrets & local machine config
+.env
+.env.*
+*.token
+.mcp.json
+
+# OS / Misc
+/Desc
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

@@ -1,0 +1,15 @@
+[package]
+name = "astra_core"
+version = "0.1.0"
+edition = "2021"
+description = "ASTRA-SHESHA deterministic simulation kernel (SoA projectiles, spatial hash, vector field, cellular automata, Verlet rope, Bezier homing, Ghanta shockwave)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+default = []
+godot-ext = ["dep:godot"]
+
+[dependencies]
+godot = { version = "0.5", optional = true }
